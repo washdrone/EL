@@ -157,7 +157,7 @@ export default function LeadForm({ initialInspection = "" }: { initialInspection
         }
       }
 
-      events.formSubmit();
+      if (!form.website) events.formSubmit();
       setStatus("success");
       setForm({ ...initialForm, inspectionType: initialInspection });
       hasTrackedStart.current = false;

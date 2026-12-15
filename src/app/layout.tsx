@@ -97,7 +97,7 @@ export default function RootLayout({
                   ad_storage: 'denied',
                   ad_user_data: 'denied',
                   ad_personalization: 'denied',
-                  analytics_storage: localStorage.getItem('griddrone_cookie_consent') === 'accepted' ? 'granted' : 'denied',
+                  analytics_storage: (function(){try{return localStorage.getItem('griddrone_cookie_consent') === 'accepted' ? 'granted' : 'denied'}catch{return 'denied'}})(),
                   wait_for_update: 500
                 });
               `}
