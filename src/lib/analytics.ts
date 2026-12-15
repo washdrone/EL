@@ -13,7 +13,9 @@ export function trackEvent(
   parameters?: Record<string, string | number | boolean>
 ) {
   if (typeof window !== "undefined" && window.gtag) {
-    window.gtag("event", eventName, parameters);
+    try {
+      if (localStorage.getItem("griddrone_cookie_consent") === "accepted") window.gtag("event", eventName, parameters);
+    } catch { /* Analytics must not interrupt delivery. */ }
   }
 }
 
@@ -27,7 +29,7 @@ export function pushDataLayer(data: Record<string, unknown>) {
 
 export const events = {
   formStart: () => trackEvent("form_start", { form_name: "lead_capture" }),
-  formSubmit: () => trackEvent("form_submit", { form_name: "lead_capture" }),
+  formSubmit: () => trackEvent("generate_lead", { form_name: "lead_capture" }),
   clickEmail: () => trackEvent("click_email"),
   clickPhone: () => trackEvent("click_phone"),
   clickBook: () => trackEvent("click_book"),

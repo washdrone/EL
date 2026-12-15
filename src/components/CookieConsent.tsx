@@ -9,7 +9,8 @@ type ConsentStatus = "pending" | "accepted" | "declined";
 
 function getStoredConsent(): ConsentStatus {
   if (typeof window === "undefined") return "pending";
-  const stored = localStorage.getItem(CONSENT_KEY);
+  let stored: string | null = null;
+  try { stored = localStorage.getItem(CONSENT_KEY); } catch { return "pending"; }
   if (stored === "accepted" || stored === "declined") return stored;
   return "pending";
 }
@@ -24,7 +25,7 @@ export default function CookieConsent() {
   }, []);
 
   function accept() {
-    localStorage.setItem(CONSENT_KEY, "accepted");
+    try { localStorage.setItem(CONSENT_KEY, "accepted"); } catch { /* session only */ }
     setConsent("accepted");
     if (typeof window !== "undefined" && window.gtag) {
       window.gtag("consent", "update", {
@@ -37,7 +38,7 @@ export default function CookieConsent() {
   }
 
   function decline() {
-    localStorage.setItem(CONSENT_KEY, "declined");
+    try { localStorage.setItem(CONSENT_KEY, "declined"); } catch { /* session only */ }
     setConsent("declined");
     if (typeof window !== "undefined" && window.gtag) {
       window.gtag("consent", "update", {
@@ -49,7 +50,8 @@ export default function CookieConsent() {
     }
   }
 
-  if (!mounted || consent !== "pending") return null;
+  if (!mounted) return null;
+  if (consent !== "pending") return <div className="text-center bg-white text-slate-800"><button type="button" className="p-3 text-sm underline" onClick={() => setConsent("pending")}>Cookieinställningar</button></div>;
 
   return (
     <div

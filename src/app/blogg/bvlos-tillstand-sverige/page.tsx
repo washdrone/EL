@@ -129,9 +129,9 @@ export default function BVLOSTillstandPage() {
             ledningssträckor effektivt utan ompositionering.
           </p>
           <p className="body-text mt-4">
-            BVLOS-certifiering är en differentierande faktor — få
-            drönaroperatörer i Sverige har aktivt tillstånd för
-            BVLOS-flygning i energiinfrastruktursammanhang.
+            För att bedöma ett uppdrag behöver vi veta vilken sträcka som ska
+            inspekteras, var den ligger och vilka avvikelser ni vill dokumentera.
+            Beskriv gärna sträckan och ange önskat leveransformat när ni begär offert.
           </p>
 
           <div className="mt-12 rounded-xl border border-brand-200 bg-brand-50 p-6">
