@@ -76,7 +76,7 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">Inspektion</h3>
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400">Inspektion</h3>
             <ul className="mt-4 space-y-2.5">
               {footerServices.map((item) => (
                 <li key={item.href}>
@@ -93,7 +93,7 @@ export default function Footer() {
 
           {/* Branches */}
           <div>
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">Branscher</h3>
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400">Branscher</h3>
             <ul className="mt-4 space-y-2.5">
               {footerBranches.map((item) => (
                 <li key={item.href}>
@@ -110,7 +110,7 @@ export default function Footer() {
 
           {/* Locations */}
           <div>
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">Platser</h3>
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400">Platser</h3>
             <ul className="mt-4 space-y-2.5">
               {footerLocations.map((item) => (
                 <li key={item.href}>
@@ -127,7 +127,7 @@ export default function Footer() {
 
           {/* Navigation */}
           <div>
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">Resurser</h3>
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400">Resurser</h3>
             <ul className="mt-4 space-y-2.5">
               {footerNavigation.map((item) => (
                 <li key={item.href}>
@@ -144,7 +144,7 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">Kontakt</h3>
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400">Kontakt</h3>
             <ul className="mt-4 space-y-2.5">
               <li>
                 <a
@@ -167,13 +167,13 @@ export default function Footer() {
         </div>
 
         <div className="mt-14 border-t border-slate-800 pt-6 flex flex-col items-center justify-between gap-3 sm:flex-row">
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-400">
             &copy; {new Date().getFullYear()} {COMPANY_NAME}. Alla rättigheter förbehållna.
           </p>
           <div className="flex gap-4">
             <Link
               href="/integritetspolicy"
-              className="text-xs text-slate-500 hover:text-slate-300"
+              className="text-xs text-slate-400 hover:text-slate-300"
             >
               Integritetspolicy
             </Link>

@@ -80,6 +80,10 @@ body {
   .eyebrow-brand {
     @apply text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-500;
   }
+
+  :is(.bg-white, .bg-surface-50) .eyebrow-brand {
+    @apply text-brand-700;
+  }
 }
 
 /* ── Buttons ───────────────────────────────────────────── */
